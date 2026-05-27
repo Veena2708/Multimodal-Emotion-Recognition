@@ -1,112 +1,106 @@
 # Multimodal Emotion Recognition Project
 
 ## Project Overview
-This repository contains a polished emotion recognition project that compares three modalities:
-- Speech-only emotion classification
-- Text-only emotion classification
-- Multimodal fusion of speech and text
 
-It includes preprocessing scripts, model training and evaluation code, a Flask backend, and a separate React + Tailwind frontend UI.
+This project implements a multimodal emotion recognition system using:
+
+* Speech-based emotion recognition
+* Text-based emotion recognition
+* Multimodal fusion of speech and text
+
+The project includes preprocessing, model training, evaluation, visualization, a Flask backend, and a React frontend UI.
 
 ## GitHub Repository
+
 https://github.com/Veena2708/Multimodal-Emotion-Recognition
 
-## Folder Structure
-- `app.py` — Flask backend server and prediction API
-- `requirements.txt` — Python dependency list for backend and report generation
-- `README.md` — project setup and usage instructions
-- `data/` — raw and processed dataset files
-- `models/` — speech, text, and fusion model training/test code
-- `notebooks/` — dataset construction and preprocessing scripts
-- `results/` — generated reports, plots, and tables
-- `generate_report.py` — generates the final DOCX report and outputs
-- `frontend/` — React + Tailwind user interface for emotion prediction
+---
 
-## Requirements
-1. Python 3.10+
-2. Node.js 18+ and npm
+# Folder Structure
 
-### Python packages
-Install backend dependencies with:
+* `app.py` — Flask backend server
+* `requirements.txt` — Python dependencies
+* `README.md` — Project documentation
+* `data/` — Dataset files
+* `models/` — Training and evaluation scripts
+* `notebooks/` — Preprocessing and dataset scripts
+* `results/` — Generated plots, reports, and outputs
+* `frontend/` — React + Tailwind frontend UI
 
-```powershell
-python -m pip install -r requirements.txt
+---
+
+# Requirements
+
+* Python 3.10+
+* Node.js 18+
+
+Install Python dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
 
-If `python-docx` is missing, install it with:
+Install frontend dependencies:
 
-```powershell
-python -m pip install python-docx
-```
-
-### Frontend packages
-Install the frontend dependencies separately:
-
-```powershell
+```bash
 cd frontend
 npm install
 ```
 
-## Running the Backend
-From the project root:
+---
 
-```powershell
+# Run Backend
+
+```bash
 python app.py
 ```
 
-Then open:
+Backend URL:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-This starts the Flask prediction server and serves the legacy root UI.
+---
 
-## Running the Frontend
-From the `frontend` folder:
+# Run Frontend
 
-```powershell
+```bash
 cd frontend
 npm run dev
 ```
 
-Then open:
+Frontend URL:
 
 ```text
 http://127.0.0.1:5173
 ```
 
-The React application provides a polished audio upload interface and emotion result display.
+---
 
-## Generating the DOCX Report
-To regenerate the Word report only:
+# Generate Report
 
-```powershell
+```bash
 python generate_report.py
 ```
 
-The generator now saves an updated copy as:
+Generated report:
 
 ```text
-results/Multimodal_Emotion_Recognition_Report_updated.docx
+results/Multimodal_Emotion_Recognition_Report.docx
 ```
 
-If you prefer the original filename for submission, open the updated DOCX in Word and save-as `Multimodal_Emotion_Recognition_Report.docx`.
+---
 
-## Final Submission Notes
-- The final report is available in DOCX format only.
-- `results/Multimodal_Emotion_Recognition_Report.docx` is the main submission artifact.
-- The frontend source code is in `frontend/`; `node_modules/` and `dist/` are excluded from the repository.
-- The backend and frontend run independently and are both verified.
+# Final Submission
 
-## Clean Project Status
-The repository is prepared for final submission with unnecessary build artifacts removed from the tracked files.
+The repository includes:
 
-## Key Files for Review
-- `README.md`
-- `results/Multimodal_Emotion_Recognition_Report.docx`
-- `app.py`
-- `generate_report.py`
-- `frontend/src/`
+* Source code
+* Frontend UI
+* Trained models
+* Results and visualizations
+* Final report
+* Setup instructions
 
-
+The project is cleaned and prepared for final submission.
