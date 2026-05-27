@@ -493,22 +493,33 @@ doc.add_page_break()
 doc.add_heading('1. Executive Summary', level=1).runs[0].font.color.rgb = RGBColor(0, 51, 102)
 
 summary_text = (
-    f"This report presents a comprehensive analysis of a multimodal emotion recognition system that combines "
-    f"speech and text modalities. The system achieves an overall accuracy of {fusion_metrics['accuracy']:.1%} "
-    f"on the fusion model, demonstrating the effectiveness of multimodal learning.\n\n"
-    f"Key Findings:\n"
+    "This report documents a detailed experimental study of a multimodal emotion recognition system combining "
+    "acoustic (speech) and lexical (text) information. The primary objective is to evaluate how modality-specific "
+    "representations interact and whether a fused model provides consistent, statistically meaningful improvements over "
+    "single-modality baselines. The fusion approach used in this work is feature-level concatenation followed by a "
+    "Random Forest classifier.\n\n"
+    f"Across our experimental folds the fusion model obtains an accuracy of {fusion_metrics['accuracy']:.1%}, which we "
+    f"compare against the speech-only baseline ({speech_metrics['accuracy']:.1%}) and the text-only baseline ({text_metrics['accuracy']:.1%}).\n\n"
+    "This executive summary highlights key results and high-level observations drawn from the full analysis. The body of the "
+    "report contains methodological detail, per-emotion breakdowns, visualizations, and an error analysis that together "
+    "support reproducibility and critical assessment.\n\n"
+    "Key Findings:\n"
     f"• Speech-Only Accuracy: {speech_metrics['accuracy']:.1%}\n"
     f"• Text-Only Accuracy: {text_metrics['accuracy']:.1%}\n"
     f"• Fusion Accuracy: {fusion_metrics['accuracy']:.1%}\n"
     f"• Fusion Improvement over Speech: {(fusion_metrics['accuracy'] - speech_metrics['accuracy']):.1%}\n"
-    f"• Fusion Improvement over Text: {(fusion_metrics['accuracy'] - text_metrics['accuracy']):.1%}\n"
+    f"• Fusion Improvement over Text: {(fusion_metrics['accuracy'] - text_metrics['accuracy']):.1%}\n\n"
+    "Interpretation: The observed gains indicate that speech and text provide complementary signals: prosodic and spectral cues in speech "
+    "capture paralinguistic information (e.g., pitch, energy, speaking rate) while lexical cues disambiguate semantics. However, the text-only "
+    "pipeline in this experimental setup is limited by the available dataset (see Notes), and therefore the fusion gains should be read in the "
+    "context of the dataset constraints."
 )
 
 doc.add_paragraph(summary_text)
 doc.add_paragraph(
-    "Note: The current local dataset copy does not include separate transcript files for the speech samples. "
-    "Text modality is therefore represented using tokenized words extracted from the audio filenames, "
-    "and this limitation is reflected in the text-only evaluation."
+    "Note: The local dataset used for these experiments does not contain full manual transcripts for the speech samples. "
+    "Instead, text features were derived from tokenized tokens extracted from filenames for demonstration and comparative analysis. "
+    "Consequently, the text-only results are conservative and do not represent a transcript-based, production-ready text pipeline."
 )
 
 doc.add_page_break()
@@ -537,6 +548,14 @@ for param, value in speech_arch:
 
 doc.add_paragraph()
 
+doc.add_paragraph(
+    "Detailed description: The speech pipeline begins by loading each audio file at a standardized sample rate of 22,050 Hz. "
+    "We apply trimming to remove leading and trailing silence and normalize amplitude to reduce recording level variance. "
+    "For feature extraction we compute 13 MFCC coefficients on short-time frames and use the frame-wise mean to construct a compact fixed-length vector per recording. "
+    "MFCCs were chosen because they provide a compact representation of the spectral envelope that correlates with perceptual aspects of speech relevant to emotion (timbre, formant structure). "
+    "The Random Forest classifier was selected for its stability on tabular features, ease of training, and ability to estimate feature importance for interpretability."
+)
+
 # Text Pipeline
 doc.add_heading('2.2 Text Processing Pipeline', level=2)
 
@@ -557,6 +576,12 @@ for param, value in text_arch:
 
 doc.add_paragraph()
 
+doc.add_paragraph(
+    "Detailed description: The text pipeline takes tokenized inputs which are mapped to a learned embedding space. The embedding vectors are fed into a single-layer LSTM to capture sequential dependencies and context across tokens. "
+    "We use the final hidden state as a compact representation that summarizes the sequence, which is then passed to a fully-connected classifier. "
+    "In realistic settings, this pipeline would be applied to full transcripts; in this study text tokens were derived from filename tokens due to dataset constraints, which limits lexical richness." 
+)
+
 # Fusion Pipeline
 doc.add_heading('2.3 Multimodal Fusion Architecture', level=2)
 
@@ -575,6 +600,12 @@ for param, value in fusion_arch:
     param_para = doc.add_paragraph(style='List Bullet')
     param_para.add_run(param + ': ').bold = True
     param_para.add_run(value)
+
+doc.add_paragraph(
+    "Detailed description: For fusion we perform early (feature-level) fusion where the speech and text feature vectors are concatenated to form a joint representation. "
+    "This design choice simplifies alignment issues between modalities and allows the classifier to directly model cross-modal interactions. The concatenated features are normalized and then used to train a Random Forest classifier. "
+    "While deep multimodal architectures (e.g., attention-based transformers) can learn complex cross-modal relations, early fusion with a robust classifier provides a strong baseline and clear interpretability of modality contributions."
+)
 
 doc.add_page_break()
 
