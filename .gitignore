@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+env/
+venv/
+build/
+dist/
+*.egg-info/
+*.log
+.ipynb_checkpoints/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.vite
+frontend/*.log
+
+# Editor and system files
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

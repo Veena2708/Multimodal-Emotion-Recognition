@@ -1,0 +1,5 @@
+Metric,Speech-Only,Text-Only,Fusion,Fusion Gain
+Accuracy,0.9500,0.0000,0.9464,-0.0036
+F1-Score,0.9502,0.0000,0.9466,-0.0036
+Precision,0.9507,0.0000,0.9472,-0.0035
+Recall,0.9500,0.0000,0.9464,-0.0036
