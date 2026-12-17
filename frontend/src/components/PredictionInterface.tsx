@@ -3,6 +3,8 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Upload, Loader } from 'lucide-react';
 
+const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
 interface PredictionResult {
   emotion: string;
   confidence: number;
@@ -31,8 +33,11 @@ export default function PredictionInterface({ onPrediction }: Props) {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      if (file.type !== 'audio/wav' && file.type !== 'audio/mpeg') {
-        setStatus('Please upload a WAV or MP3 file');
+      const isWav = file.type === 'audio/wav'
+        || file.type === 'audio/x-wav'
+        || file.name.toLowerCase().endsWith('.wav');
+      if (!isWav) {
+        setStatus('Please upload a WAV file');
         return;
       }
       setAudioFile(file);
@@ -54,20 +59,17 @@ export default function PredictionInterface({ onPrediction }: Props) {
     formData.append('mode', 'speech');
 
     try {
-      const response = await axios.post('/predict', formData, {
+      const response = await axios.post(`${API_URL}/predict`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       const result = response.data as PredictionResult;
       onPrediction(result, audioFile);
       setStatus('Emotion detected!');
     } catch (error) {
-      // Mock response for demo
-      const mockResult = {
-        emotion: 'happy',
-        confidence: 0.87
-      };
-      onPrediction(mockResult, audioFile);
-      setStatus('Emotion detected! (Demo mode)');
+      const message = axios.isAxiosError(error)
+        ? error.response?.data?.error ?? error.message
+        : 'Could not analyze the audio.';
+      setStatus(`Analysis failed: ${message}`);
     } finally {
       setLoading(false);
     }
@@ -95,7 +97,7 @@ export default function PredictionInterface({ onPrediction }: Props) {
                 <div className="relative">
                   <input
                     type="file"
-                    accept="audio/*"
+                    accept=".wav,audio/wav"
                     onChange={handleFileChange}
                     className="hidden"
                     id="audio-input"
