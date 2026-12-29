@@ -25,3 +25,9 @@ frontend/*.log
 *.swo
 .DS_Store
 Thumbs.db
+
+
+# Locally generated demo models and transient recordings
+models/runtime/
+uploads/
+.venv/

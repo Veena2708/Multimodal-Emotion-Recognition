@@ -1,0 +1,42 @@
+{
+  "samples": 2800,
+  "unique_words": 200,
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "every_word_equally_represented_in_all_classes": true,
+  "split": "GroupShuffleSplit by word, seed 42, 20% of unique words held out",
+  "train_rows": 2240,
+  "test_rows": 560,
+  "train_words": 160,
+  "test_words": 40,
+  "metrics": {
+    "majority_baseline": {
+      "accuracy": 0.1429,
+      "balanced_accuracy": 0.1429,
+      "macro_f1": 0.0357
+    },
+    "speech": {
+      "accuracy": 0.9393,
+      "balanced_accuracy": 0.9393,
+      "macro_f1": 0.9395
+    },
+    "fusion": {
+      "accuracy": 0.9446,
+      "balanced_accuracy": 0.9446,
+      "macro_f1": 0.9447
+    }
+  },
+  "limitations": [
+    "Processed row alignment checked but original speaker/file manifest is absent.",
+    "Words are filename tokens, not sentiment-bearing transcripts.",
+    "Word holdout is not a speaker-disjoint or real-world evaluation.",
+    "All held-out words are unseen by the fusion encoder; unknown tokens are ignored."
+  ]
+}
