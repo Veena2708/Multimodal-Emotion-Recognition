@@ -1,162 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multimodal Emotion Recognition</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multimodal Emotion Recognition — Research Demo</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="page-header">
-    <div class="container">
-      <h1>Multimodal Emotion Recognition</h1>
-      <p class="subtitle">Speech, text and fusion model results for the TESS emotion recognition project.</p>
-      <nav>
-        <a href="#overview">Overview</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#results">Results</a>
-        <a href="#artifacts">Artifacts</a>
-        <a href="#notes">Notes</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
-    <section id="overview" class="section-card">
-      <h2>Project Overview</h2>
-      <p>This project builds a multimodal emotion recognition system using the Toronto Emotional Speech Set (TESS). The goal is to compare three variants:</p>
-      <ul>
-        <li>Speech-only emotion recognition</li>
-        <li>Text-only emotion recognition</li>
-        <li>Multimodal fusion of speech and text</li>
-      </ul>
-      <p>The system includes preprocessing, feature extraction, temporal/contextual modeling, fusion, and classification blocks.</p>
-    </section>
-
-    <section id="architecture" class="section-card">
-      <h2>Architecture</h2>
-      <div class="grid-2">
-        <div>
-          <h3>Speech Pipeline</h3>
-          <p>MFCC feature extraction with silence trimming, followed by a Random Forest classifier.</p>
-          <ul>
-            <li>Sample rate: 22,050 Hz</li>
-            <li>Features: 13 MFCC coefficients</li>
-            <li>Classifier: Random Forest (200 trees)</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Text Pipeline</h3>
-          <p>Text data is tokenized from filenames, encoded as integers, and modeled with an LSTM network.</p>
-          <ul>
-            <li>Embedding dimension: 64</li>
-            <li>LSTM hidden size: 128</li>
-            <li>Output: 7 emotion classes</li>
-          </ul>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <h3>Fusion Pipeline</h3>
-          <p>Feature-level fusion by concatenating speech and text features, classified using Random Forest.</p>
-          <ul>
-            <li>Strategy: early fusion</li>
-            <li>Classifier: Random Forest (300 trees)</li>
-            <li>Goal: exploit complementary emotional cues</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Functional Blocks</h3>
-          <ul>
-            <li>Preprocessing</li>
-            <li>Feature extraction</li>
-            <li>Temporal/contextual modeling</li>
-            <li>Fusion</li>
-            <li>Classifier</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="results" class="section-card">
-      <h2>Results</h2>
-      <div class="result-grid">
-        <div class="result-box">
-          <h3>Speech-Only</h3>
-          <p class="result-value">95.0%</p>
-        </div>
-        <div class="result-box">
-          <h3>Text-Only</h3>
-          <p class="result-value">0.0%</p>
-        </div>
-        <div class="result-box">
-          <h3>Fusion</h3>
-          <p class="result-value">94.6%</p>
-        </div>
-      </div>
-      <p>The fusion model achieves strong accuracy and demonstrates the viability of combining speech and text. The text-only model is currently limited by missing transcript data, so the text input is derived from audio filename tokens.</p>
-      <div class="image-grid">
-        <figure>
-          <img src="results/plots/model_comparison.png" alt="Model Comparison" />
-          <figcaption>Model comparison chart</figcaption>
-        </figure>
-        <figure>
-          <img src="results/plots/tsne_emotion_clusters.png" alt="Emotion clusters" />
-          <figcaption>Emotion cluster visualization</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="demo" class="section-card">
-      <h2>Interactive Demo</h2>
-      <p>Try the models with your own input. Upload a WAV file for speech or fusion prediction, and enter the spoken word for text or fusion prediction.</p>
-      <form action="/predict" method="post" enctype="multipart/form-data" class="demo-form">
-        <div class="form-row">
-          <label for="mode">Mode</label>
-          <select name="mode" id="mode">
-            <option value="speech">Speech-Only</option>
-            <option value="text">Text-Only</option>
-            <option value="fusion">Fusion</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="audio_file">Audio File (WAV)</label>
-          <input type="file" name="audio_file" id="audio_file" accept="audio/wav" />
-        </div>
-        <div class="form-row">
-          <label for="text_input">Text Input</label>
-          <input type="text" name="text_input" id="text_input" placeholder="Enter spoken word like 'happy' or 'angry'" />
-        </div>
-        <div class="form-row">
-          <button type="submit">Run Prediction</button>
-        </div>
+    <h1>Multimodal Emotion Recognition</h1>
+    <p>Educational experiments with acted speech and filename tokens. This is not a person's true emotion, sentiment assessment or diagnosis.</p>
+    <section>
+      <h2>Run an experiment</h2>
+      <form id="demo" enctype="multipart/form-data">
+        <label for="mode">Mode</label>
+        <select name="mode" id="mode"><option value="speech">Speech</option><option value="text">Text baseline</option><option value="fusion">Fusion</option></select>
+        <label for="audio">WAV recording (up to 8 MiB and 30 seconds)</label>
+        <input id="audio" name="audio_file" type="file" accept=".wav,audio/wav">
+        <label for="word">Single spoken word for text or fusion</label>
+        <input name="text_input" id="word" maxlength="40" placeholder="back">
+        <button type="submit">Run experiment</button>
       </form>
-      <p class="form-note">Note: Text input is based on the available filename-token dataset. A full transcript-based text pipeline requires actual transcript files.</p>
+      <pre id="result" role="status" style="white-space:pre-wrap"></pre>
     </section>
-
-    <section id="artifacts" class="section-card">
-      <h2>Artifacts</h2>
-      <ul class="artifact-list">
-        <li><a href="results/Multimodal_Emotion_Recognition_Report.docx">Download the DOCX report</a></li>
-        <li><a href="results/tables/accuracy_table.csv">Download accuracy comparison table</a></li>
-        <li><a href="results/tables/speech_classification_report.txt">Speech classification report</a></li>
-        <li><a href="results/tables/text_classification_report.txt">Text classification report</a></li>
-        <li><a href="results/tables/fusion_classification_report.txt">Fusion classification report</a></li>
-      </ul>
-      <p>The plots and reports folder store visualizations and model outputs for the three experiments.</p>
-    </section>
-
-    <section id="notes" class="section-card">
-      <h2>Additional Notes</h2>
-      <p>The text modality in this current version is limited by the lack of full transcript files. Text features were extracted from the word tokens embedded in the audio file names, which is why the text-only result is not representative of a true transcript-based model.</p>
-      <p>If you want, the next step is to add real transcript data and update the text preprocessing pipeline to use full sentences instead of filename tokens.</p>
+    <section>
+      <h2>Grouped word holdout</h2>
+      <p>Majority baseline: 14.29%; speech: 93.93%; fusion: 94.46%. The evaluation is not speaker-independent. All words are equally represented across seven classes, so text mode abstains.</p>
+      <p>Build the React frontend for the full dashboard using <code>cd frontend &amp;&amp; npm ci &amp;&amp; npm run build</code>.</p>
     </section>
   </main>
-
-  <footer class="page-footer">
-    <div class="container">
-      <p>Project website generated from the current repository contents.</p>
-    </div>
-  </footer>
+  <script>
+    const form = document.getElementById("demo");
+    const output = document.getElementById("result");
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      output.textContent = "Processing…";
+      try {
+        const response = await fetch("/predict", {method: "POST", body: new FormData(form), signal: AbortSignal.timeout(60000)});
+        const payload = await response.json();
+        output.textContent = JSON.stringify(payload, null, 2);
+      } catch (error) { output.textContent = "Request failed."; }
+    });
+  </script>
 </body>
 </html>

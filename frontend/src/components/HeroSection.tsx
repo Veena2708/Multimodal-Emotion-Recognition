@@ -24,7 +24,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-          Upload your voice or audio and get instant insights into the emotion it expresses. Powered by advanced AI, our emotion recognition understands how you really feel.
+          Explore speech, filename-token and fusion experiments on acted emotion recordings. An educational classifier, not an assessment of how someone really feels.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -71,3 +71,4 @@ export default function Hero() {
     </section>
   );
 }
+
